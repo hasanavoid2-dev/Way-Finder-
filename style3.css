@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #EAEAEA;
+    color: #083F52;
+}
+
+.navbar {
+    min-height: 78px;
+    padding: 0 7%;
+    background: #083F52;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #7EC7CD;
+}
+
+.logo {
+    color: #DCF2F2;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #7EC7CD;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #C0E3F3;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #7EC7CD;
+}
+
+.map-page {
+    padding: 60px 7%;
+}
+
+.map-title {
+    margin-bottom: 30px;
+}
+
+.map-title h1 {
+    font-size: 45px;
+    color: #083F52;
+}
+
+.map-title p {
+    color: #387A98;
+}
+
+.map-container {
+    height: 550px;
+    background: #C0E3F3;
+    border: 3px solid #7EC7CD;
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+.map-background {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            30deg,
+            transparent 48%,
+            #B3BDDE 49%,
+            #B3BDDE 51%,
+            transparent 52%
+        ),
+        linear-gradient(
+            120deg,
+            transparent 48%,
+            #7EC7CD 49%,
+            #7EC7CD 51%,
+            transparent 52%
+        );
+    background-size: 100px 100px;
+}
+
+.start-pin,
+.end-pin {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #083F52;
+    color: #7EC7CD;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.start-pin {
+    top: 25%;
+    left: 20%;
+}
+
+.end-pin {
+    bottom: 25%;
+    right: 20%;
+    background: #AA98C8;
+    color: #083F52;
+}
+
+.route-path {
+    position: absolute;
+    width: 60%;
+    height: 6px;
+    background: #083F52;
+    transform: rotate(25deg);
+    top: 50%;
+    left: 20%;
+    border-radius: 10px;
+}
+
+.info-card {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    background: #083F52;
+    color: #DCF2F2;
+    padding: 22px;
+    border-radius: 15px;
+}
+
+.info-card strong {
+    color: #7EC7CD;
+}
+
+footer {
+    padding: 40px;
+    background: #083F52;
+    color: #DCF2F2;
+    text-align: center;
+}

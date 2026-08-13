@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #EAEAEA;
+    color: #083F52;
+}
+
+.help-page {
+    padding: 80px 7%;
+}
+
+.help-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.help-header h1 {
+    font-size: 48px;
+    color: #083F52;
+}
+
+.help-header p {
+    color: #387A98;
+}
+
+.contact-box {
+    max-width: 850px;
+    margin: auto;
+    background: #083F52;
+    padding: 40px;
+    border-radius: 22px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #7EC7CD;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #387A98;
+    border-radius: 10px;
+    background: #062F3D;
+    color: white;
+    outline: none;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #7EC7CD;
+    color: #083F52;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #C0E3F3;
+}
+
+.help-cards {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.help-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border-top: 5px solid #AA98C8;
+}
+
+.help-card:nth-child(2) {
+    border-top-color: #B3BDDE;
+}
+
+.help-card:nth-child(3) {
+    border-top-color: #7EC7CD;
+}
+
+.help-card h3 {
+    color: #083F52;
+}
+
+.help-card p {
+    color: #387A98;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 40px;
+    background: #083F52;
+    color: #DCF2F2;
+    text-align: center;
+}
+
+@media(max-width:700px) {
+    .help-cards {
+        grid-template-columns: 1fr;
+    }
+}

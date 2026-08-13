@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WayFinder | Help</title>
+
+    <link rel="stylesheet" href="style6.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <span>⌖</span> WayFinder
+    </div>
+
+
+    <nav>
+
+        <a href="way1.html">
+            Home
+        </a>
+
+        <a href="way2.html">
+            Find Route
+        </a>
+
+        <a href="way4.html">
+            Map
+        </a>
+
+        <a href="way6.html">
+            About
+        </a>
+
+    </nav>
+
+
+    <a href="way5.html" class="login-btn">
+        Login
+    </a>
+
+</header>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="help-page">
+
+
+    <section class="help-header">
+
+        <span class="badge">
+            WAYFINDER HELP
+        </span>
+
+        <h1>
+            Need <span>Help?</span>
+        </h1>
+
+        <p>
+            Have a question about finding the shortest
+            path? We're here to help.
+        </p>
+
+    </section>
+
+
+
+    <!-- ================= HELP CARDS ================= -->
+
+    <section class="help-grid">
+
+
+        <div class="help-card">
+
+            <div class="help-icon">
+                ?
+            </div>
+
+            <h2>
+                How does it work?
+            </h2>
+
+            <p>
+                Enter your starting location and
+                destination, then select Find Shortest
+                Path to view the route.
+            </p>
+
+        </div>
+
+
+
+        <div class="help-card">
+
+            <div class="help-icon">
+                ⌖
+            </div>
+
+            <h2>
+                Finding a Route
+            </h2>
+
+            <p>
+                Use the Find Route page to enter
+                two locations and view the shortest
+                available path.
+            </p>
+
+        </div>
+
+
+
+        <div class="help-card">
+
+            <div class="help-icon">
+                ✉
+            </div>
+
+            <h2>
+                Contact Us
+            </h2>
+
+            <p>
+                If you have any questions or suggestions,
+                you can contact the WayFinder team.
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section class="contact-box">
+
+
+        <div>
+
+            <small>
+                HAVE A QUESTION?
+            </small>
+
+            <h2>
+                Send us a message.
+            </h2>
+
+            <p>
+                We'll be happy to hear your feedback
+                about WayFinder.
+            </p>
+
+        </div>
+
+
+        <form onsubmit="sendMessage(event)">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Your name"
+                required
+            >
+
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Your email"
+                required
+            >
+
+
+            <textarea
+                id="message"
+                placeholder="Write your message..."
+                required
+            ></textarea>
+
+
+            <button type="submit">
+                Send Message →
+            </button>
+
+        </form>
+
+
+    </section>
+
+
+
+    <div
+        class="success-message"
+        id="successMessage">
+    </div>
+
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        <span>⌖</span> WayFinder
+    </div>
+
+    <p>
+        Shortest Path Finder
+    </p>
+
+    <a href="way4.html">
+        Find a Route →
+    </a>
+
+</footer>
+
+
+
+<script>
+
+function sendMessage(event) {
+
+    event.preventDefault();
+
+    document.getElementById("successMessage").innerHTML =
+        "✓ Message submitted successfully!";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

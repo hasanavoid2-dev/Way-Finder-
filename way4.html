@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | WayFinder</title>
+
+    <style>
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4fafc;
+            color: #073f50;
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            width: 100%;
+            height: 100px;
+
+            background: #064b5a;
+
+            border-top: 8px solid #17343e;
+            border-bottom: 3px solid #54d5e3;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 999;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 42px;
+        }
+
+
+        .nav-links a {
+            position: relative;
+
+            color: #ffffff;
+            text-decoration: none;
+
+            font-size: 18px;
+            font-weight: 700;
+
+            padding: 37px 0 31px;
+
+            transition: 0.25s ease;
+        }
+
+
+        .nav-links a:hover {
+            color: #50d8e7;
+        }
+
+
+        /* Active underline */
+
+        .nav-links a.active {
+            color: #50d8e7;
+        }
+
+
+        .nav-links a.active::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            height: 4px;
+
+            background: #50d8e7;
+        }
+
+
+        /* =========================
+           ABOUT HERO
+        ========================= */
+
+        .about-hero {
+            min-height: 450px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 80px 20px;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(66, 198, 215, 0.16),
+                    transparent 32%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(5, 76, 91, 0.13),
+                    transparent 32%
+                ),
+                #eff8fb;
+        }
+
+
+        .hero-content {
+            max-width: 850px;
+            position: relative;
+            z-index: 2;
+        }
+
+
+        .small-title {
+            display: inline-flex;
+
+            align-items: center;
+            gap: 8px;
+
+            color: #16758b;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            margin-bottom: 18px;
+        }
+
+
+        .small-title span {
+            color: #31bfd0;
+            font-size: 18px;
+        }
+
+
+        .about-hero h1 {
+            font-size: clamp(42px, 6vw, 68px);
+
+            line-height: 1.08;
+
+            color: #073f50;
+
+            margin-bottom: 22px;
+
+            font-weight: 800;
+        }
+
+
+        .about-hero h1 span {
+            color: #22afc0;
+        }
+
+
+        .about-hero p {
+            max-width: 720px;
+
+            margin: auto;
+
+            font-size: 18px;
+
+            line-height: 1.8;
+
+            color: #587681;
+        }
+
+
+        /* Decorative circles */
+
+        .hero-circle {
+            position: absolute;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(50, 190, 207, 0.20);
+        }
+
+
+        .circle-one {
+            width: 300px;
+            height: 300px;
+
+            left: -120px;
+            top: 70px;
+        }
+
+
+        .circle-two {
+            width: 430px;
+            height: 430px;
+
+            right: -180px;
+            bottom: -210px;
+        }
+
+
+        /* =========================
+           ABOUT CONTENT
+        ========================= */
+
+        .about-section {
+            padding: 90px 7%;
+
+            background: #ffffff;
+        }
+
+
+        .about-container {
+            max-width: 1150px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+        }
+
+
+        .about-text h2 {
+            font-size: 40px;
+
+            color: #073f50;
+
+            margin-bottom: 22px;
+        }
+
+
+        .about-text h2 span {
+            color: #24afc0;
+        }
+
+
+        .about-text p {
+            color: #607985;
+
+            font-size: 16px;
+
+            line-height: 1.9;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* =========================
+           FEATURES
+        ========================= */
+
+        .feature-list {
+            margin-top: 28px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 16px;
+        }
+
+
+        .feature-item {
+            padding: 18px;
+
+            border-radius: 14px;
+
+            background: #f1f9fb;
+
+            border: 1px solid #dceff3;
+
+            transition: 0.3s ease;
+        }
+
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 12px 30px rgba(17, 109, 128, 0.10);
+        }
+
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #d8f4f7;
+
+            font-size: 20px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .feature-item h4 {
+            color: #104b60;
+
+            margin-bottom: 6px;
+        }
+
+
+        .feature-item p {
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            margin: 0;
+        }
+
+
+        /* =========================
+           MAP VISUAL
+        ========================= */
+
+        .map-card {
+            min-height: 390px;
+
+            border-radius: 28px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #dff5f8,
+                    #c6e9ef
+                );
+
+            position: relative;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 25px 60px rgba(9, 72, 89, 0.15);
+
+            border: 1px solid #b6dfe6;
+        }
+
+
+        .map-grid {
+            position: absolute;
+
+            inset: 0;
+
+            opacity: 0.35;
+
+            background-image:
+                linear-gradient(
+                    rgba(24, 133, 151, 0.18) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(24, 133, 151, 0.18) 1px,
+                    transparent 1px
+                );
+
+            background-size: 40px 40px;
+        }
+
+
+        .road {
+            position: absolute;
+
+            height: 18px;
+
+            background: #ffffff;
+
+            border-radius: 20px;
+
+            transform: rotate(-25deg);
+
+            box-shadow:
+                0 0 0 4px rgba(87, 183, 197, 0.25);
+        }
+
+
+        .road-one {
+            width: 480px;
+
+            left: -80px;
+            top: 110px;
+        }
+
+
+        .road-two {
+            width: 440px;
+
+            right: -80px;
+            top: 250px;
+
+            transform: rotate(25deg);
+        }
+
+
+        .road-three {
+            width: 390px;
+
+            left: 90px;
+            top: 200px;
+
+            transform: rotate(72deg);
+        }
+
+
+        .location-pin {
+            position: absolute;
+
+            width: 56px;
+            height: 56px;
+
+            border-radius: 50% 50% 50% 0;
+
+            background: #0a7189;
+
+            transform: rotate(-45deg);
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            box-shadow:
+                0 10px 25px rgba(7, 63, 80, 0.25);
+        }
+
+
+        .location-pin::after {
+            content: "";
+
+            width: 18px;
+            height: 18px;
+
+            background: #ffffff;
+
+            border-radius: 50%;
+        }
+
+
+        .pin-main {
+            left: 48%;
+            top: 42%;
+        }
+
+
+        .route-dot {
+            position: absolute;
+
+            width: 14px;
+            height: 14px;
+
+            background: #28b6c6;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 0 7px rgba(40, 182, 198, 0.18);
+        }
+
+
+        .dot-one {
+            left: 22%;
+            top: 30%;
+        }
+
+
+        .dot-two {
+            right: 22%;
+            bottom: 25%;
+        }
+
+
+        /* =========================
+           DEVELOPED BY
+        ========================= */
+
+        .team-section {
+            padding: 100px 7%;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #f5fafb 0%,
+                    #edf7f9 100%
+                );
+
+            text-align: center;
+        }
+
+
+        .section-heading {
+            max-width: 700px;
+
+            margin: auto;
+        }
+
+
+        .section-heading .label {
+            color: #1aa4b6;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 12px;
+        }
+
+
+        .section-heading h2 {
+            font-size: 44px;
+
+            color: #073f50;
+
+            margin-bottom: 16px;
+        }
+
+
+        .section-heading h2 span {
+            color: #25afbf;
+        }
+
+
+        .section-heading p {
+            color: #657f89;
+
+            line-height: 1.7;
+
+            font-size: 16px;
+        }
+
+
+        /* =========================
+           TEAM CARDS
+        ========================= */
+
+        .team-grid {
+            max-width: 1050px;
+
+            margin: 65px auto 0;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 28px;
+        }
+
+
+        .team-card {
+            background: #ffffff;
+
+            border-radius: 24px;
+
+            padding: 35px 25px 32px;
+
+            border: 1px solid #e0edf0;
+
+            box-shadow:
+                0 12px 35px rgba(9, 72, 89, 0.07);
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .team-card:hover {
+            transform: translateY(-12px);
+
+            box-shadow:
+                0 25px 55px rgba(7, 63, 80, 0.14);
+        }
+
+
+        .profile-image-wrapper {
+            width: 155px;
+            height: 155px;
+
+            margin: 0 auto 24px;
+
+            border-radius: 50%;
+
+            padding: 6px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #23b5c6,
+                    #073f50
+                );
+
+            box-shadow:
+                0 12px 30px rgba(21, 130, 148, 0.20);
+        }
+
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            display: block;
+
+            background: #dceff2;
+
+            border: 4px solid #ffffff;
+        }
+
+
+        .team-card h3 {
+            color: #073f50;
+
+            font-size: 22px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .role {
+            color: #20a5b7;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.8px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 14px;
+        }
+
+
+        .team-card p {
+            color: #718790;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           MISSION
+        ========================= */
+
+        .mission-section {
+            padding: 90px 7%;
+
+            background: #ffffff;
+        }
+
+
+        .mission-box {
+            max-width: 1050px;
+
+            margin: auto;
+
+            padding: 55px;
+
+            border-radius: 28px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #073f50,
+                    #0b5d70
+                );
+
+            color: white;
+
+            box-shadow:
+                0 25px 60px rgba(7, 63, 80, 0.20);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .mission-box h2 {
+            font-size: 36px;
+
+            margin-bottom: 18px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .mission-box p {
+            max-width: 760px;
+
+            margin: auto;
+
+            color: #d4eef2;
+
+            line-height: 1.8;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #052f3d;
+
+            padding: 35px 7%;
+
+            text-align: center;
+
+            color: #a9cbd1;
+
+            font-size: 14px;
+        }
+
+
+        footer strong {
+            color: #5bd1dc;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 950px) {
+
+            .nav-links {
+                gap: 25px;
+            }
+
+            .nav-links a {
+                font-size: 16px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+
+                gap: 50px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                height: auto;
+
+                min-height: 90px;
+
+                padding: 10px 15px;
+            }
+
+
+            .nav-links {
+                gap: 15px 22px;
+
+                flex-wrap: wrap;
+            }
+
+
+            .nav-links a {
+                font-size: 14px;
+
+                padding: 20px 0 17px;
+            }
+
+
+            .about-hero {
+                padding: 70px 20px;
+            }
+
+
+            .about-hero h1 {
+                font-size: 43px;
+            }
+
+
+            .about-hero p {
+                font-size: 16px;
+            }
+
+
+            .about-section,
+            .team-section,
+            .mission-section {
+                padding: 65px 20px;
+            }
+
+
+            .about-text h2 {
+                font-size: 32px;
+            }
+
+
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+
+
+            .map-card {
+                min-height: 320px;
+            }
+
+
+            .team-grid {
+                grid-template-columns: 1fr;
+
+                max-width: 380px;
+            }
+
+
+            .section-heading h2 {
+                font-size: 34px;
+            }
+
+
+            .mission-box {
+                padding: 40px 25px;
+            }
+
+
+            .mission-box h2 {
+                font-size: 30px;
+            }
+        }
+
+
+        @media (max-width: 430px) {
+
+            .nav-links {
+                gap: 12px 16px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .about-hero h1 {
+                font-size: 37px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         NAVBAR
+
+         IMPORTANT:
+         Login removed from all pages.
+
+         Get Started is NOT placed here.
+         Get Started should ONLY exist on Home page.
+    =================================================== -->
+
+    <nav class="navbar">
+
+        <div class="nav-links">
+
+            <a href="way1.html">
+                Home
+            </a>
+
+            <a href="way2.html">
+                Find Route
+            </a>
+
+            <a href="police.html">
+                Nearest Police
+            </a>
+
+            <a href="hospital.html">
+                Nearest Hospital
+            </a>
+
+            <a href="way4.html" class="active">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ==================================================
+         ABOUT HERO
+    =================================================== -->
+
+    <section class="about-hero">
+
+        <div class="hero-circle circle-one"></div>
+        <div class="hero-circle circle-two"></div>
+
+
+        <div class="hero-content">
+
+            <div class="small-title">
+
+                <span>✦</span>
+
+                About WayFinder
+
+            </div>
+
+
+            <h1>
+
+                Navigate Smarter.<br>
+
+                <span>Travel Better.</span>
+
+            </h1>
+
+
+            <p>
+
+                WayFinder is a smart navigation platform designed
+                to help people discover routes, locations and
+                nearby essential services with a simple,
+                reliable and user-friendly experience.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         ABOUT WAYFINDER
+    =================================================== -->
+
+    <section class="about-section">
+
+        <div class="about-container">
+
+
+            <div class="about-text">
+
+                <h2>
+
+                    What is <span>WayFinder?</span>
+
+                </h2>
+
+
+                <p>
+
+                    WayFinder is created to make finding places
+                    and routes easier, faster and more convenient.
+
+                    Instead of dealing with complicated map
+                    interfaces, users can quickly search for
+                    their destination and discover the best
+                    possible route.
+
+                </p>
+
+
+                <p>
+
+                    The platform also helps users locate important
+                    nearby services such as police stations and
+                    hospitals whenever they need them.
+
+                </p>
+
+
+                <div class="feature-list">
+
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+                            🧭
+                        </div>
+
+                        <h4>
+                            Smart Navigation
+                        </h4>
+
+                        <p>
+                            Find routes between your starting
+                            point and destination.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+                            📍
+                        </div>
+
+                        <h4>
+                            Location Based
+                        </h4>
+
+                        <p>
+                            Discover useful places around
+                            your current location.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+                            🚑
+                        </div>
+
+                        <h4>
+                            Emergency Support
+                        </h4>
+
+                        <p>
+                            Quickly locate nearby hospitals
+                            and emergency services.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+                            ⚡
+                        </div>
+
+                        <h4>
+                            Easy to Use
+                        </h4>
+
+                        <p>
+                            A simple interface designed
+                            for everyday users.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MAP DESIGN -->
+
+            <div class="map-card">
+
+                <div class="map-grid"></div>
+
+                <div class="road road-one"></div>
+
+                <div class="road road-two"></div>
+
+                <div class="road road-three"></div>
+
+                <div class="route-dot dot-one"></div>
+
+                <div class="route-dot dot-two"></div>
+
+                <div class="location-pin pin-main"></div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         DEVELOPED BY
+    =================================================== -->
+
+    <section class="team-section">
+
+
+        <div class="section-heading">
+
+            <div class="label">
+                ✦ Our Team
+            </div>
+
+
+            <h2>
+
+                Developed <span>By</span>
+
+            </h2>
+
+
+            <p>
+
+                WayFinder is brought to life by a passionate
+                team dedicated to creating a simple, useful
+                and modern navigation experience.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="team-grid">
+
+
+            <!-- =========================================
+                 GALIB HASAN
+            ========================================== -->
+
+            <div class="team-card">
+
+
+                <div class="profile-image-wrapper">
+
+                    <img
+                        src="galib.jpeg"
+                        alt="Galib Hasan"
+                        class="profile-image"
+                    >
+
+                </div>
+
+
+                <h3>
+                    Galib Hasan
+                </h3>
+
+
+                <div class="role">
+                    Developer
+                </div>
+
+
+                <p>
+
+                    Passionate about building useful digital
+                    experiences and developing the WayFinder
+                    platform.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 SEAD AHMED LISAD
+            ========================================== -->
+
+            <div class="team-card">
+
+
+                <div class="profile-image-wrapper">
+
+                    <img
+                        src="sead.jpeg"
+                        alt="Sead Ahmed Lisad"
+                        class="profile-image"
+                    >
+
+                </div>
+
+
+                <h3>
+                    Sead Ahmed Lisad
+                </h3>
+
+
+                <div class="role">
+                    Developer
+                </div>
+
+
+                <p>
+
+                    Focused on creating efficient solutions,
+                    smooth interfaces and a better user
+                    experience.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 ABU HORAIRA EROM
+            ========================================== -->
+
+            <div class="team-card">
+
+
+                <div class="profile-image-wrapper">
+
+                    <img
+                        src="erom.jpeg"
+                        alt="Abu Horaira Erom"
+                        class="profile-image"
+                    >
+
+                </div>
+
+
+                <h3>
+                    Abu Horaira Erom
+                </h3>
+
+
+                <div class="role">
+                    Developer
+                </div>
+
+
+                <p>
+
+                    Contributing ideas, development and
+                    creativity to make WayFinder more helpful
+                    and accessible.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         MISSION
+    =================================================== -->
+
+    <section class="mission-section">
+
+
+        <div class="mission-box">
+
+            <h2>
+                Our Mission
+            </h2>
+
+
+            <p>
+
+                Our goal is to make navigation easier for
+                everyone. From finding the shortest route to
+                discovering nearby hospitals and police stations,
+                WayFinder aims to put useful location information
+                in one simple platform.
+
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         FOOTER
+    =================================================== -->
+
+    <footer>
+
+        <p>
+
+            © 2026
+
+            <strong>
+                WayFinder
+            </strong>
+
+            . Built with passion by the WayFinder team.
+
+        </p>
+
+    </footer>
+
+
+</body>
+</html>

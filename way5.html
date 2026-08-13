@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WayFinder - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f7f8;
+            color: #073b4c;
+            min-height: 100vh;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            width: 100%;
+            height: 86px;
+
+            background: #063f4f;
+
+            border-bottom: 3px solid #65d1d2;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            width: 86%;
+            max-width: 1500px;
+
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            color: #ff7458;
+            font-size: 32px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .nav-menu a:hover {
+            color: #65d1d2;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .login-btn,
+        .start-btn {
+            text-decoration: none;
+
+            padding: 12px 24px;
+
+            border-radius: 9px;
+
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .login-btn {
+            color: white;
+
+            border: 1px solid #69cbd2;
+        }
+
+        .start-btn {
+            color: white;
+
+            background: #1687a0;
+        }
+
+        /* ================= LOGIN ================= */
+
+        .login-section {
+            min-height: calc(100vh - 86px);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 50px 20px;
+
+            background:
+                radial-gradient(
+                    circle at 20% 50%,
+                    rgba(108, 211, 213, 0.18),
+                    transparent 40%
+                ),
+                #f3f7f8;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 500px;
+
+            background: white;
+
+            border: 2px solid #65cbd0;
+
+            border-radius: 24px;
+
+            padding: 45px;
+
+            box-shadow:
+                0 20px 50px rgba(5, 57, 73, 0.15);
+        }
+
+        .account-title {
+            color: #1687a0;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 10px;
+        }
+
+        .login-card h1 {
+            color: #063f4f;
+
+            font-size: 42px;
+
+            margin-bottom: 10px;
+        }
+
+        .login-card .subtitle {
+            color: #287aa0;
+
+            font-size: 17px;
+
+            margin-bottom: 30px;
+        }
+
+        /* ================= FORM ================= */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+
+            color: #073b4c;
+
+            font-size: 15px;
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+
+            height: 50px;
+
+            padding: 0 15px;
+
+            border: 1px solid #b7d9df;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            font-size: 16px;
+
+            color: #073b4c;
+
+            background: #f7fbfc;
+        }
+
+        .form-group input:focus {
+            border-color: #1687a0;
+
+            box-shadow:
+                0 0 0 3px rgba(22, 135, 160, 0.12);
+        }
+
+        .login-submit {
+            width: 100%;
+
+            height: 52px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #1687a0;
+
+            color: white;
+
+            font-size: 17px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .login-submit:hover {
+            background: #0d7188;
+        }
+
+        /* ================= GUEST ================= */
+
+        .divider {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            margin: 25px 0;
+
+            color: #7b9aa3;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+
+            flex: 1;
+
+            height: 1px;
+
+            background: #d5e5e8;
+        }
+
+        .guest-btn {
+            width: 100%;
+
+            height: 50px;
+
+            border: 2px solid #8ccbdc;
+
+            border-radius: 9px;
+
+            background: white;
+
+            color: #063f4f;
+
+            font-size: 16px;
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .guest-btn:hover {
+            background: #e9f7f8;
+        }
+
+        .back-home {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #1687a0;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 800px) {
+
+            .nav-menu {
+                display: none;
+            }
+
+            .nav-container {
+                width: 90%;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+
+            .login-card {
+                padding: 35px 25px;
+            }
+
+            .login-card h1 {
+                font-size: 36px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="way1.html" class="logo">
+                <span class="logo-icon">✦</span>
+                WayFinder
+            </a>
+
+            <nav class="nav-menu">
+                <a href="way1.html">Home</a>
+                <a href="way2.html">Find Route</a>
+                <a href="way3.html">Routes</a>
+                <a href="way4.html">About</a>
+            </nav>
+
+            <div class="nav-buttons">
+
+                <!-- Login automatically hidden when guest -->
+                <a
+                    href="way5.html"
+                    class="login-btn"
+                    id="loginButton"
+                >
+                    Login
+                </a>
+
+                <a
+                    href="way6.html"
+                    class="start-btn"
+                >
+                    Get Started
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= LOGIN FORM ================= -->
+
+    <main class="login-section">
+
+        <div class="login-card">
+
+            <div class="account-title">
+                WAYFINDER ACCOUNT
+            </div>
+
+            <h1>Welcome Back.</h1>
+
+            <p class="subtitle">
+                Sign in to continue finding your shortest routes.
+            </p>
+
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-submit"
+                >
+                    Login →
+                </button>
+
+            </form>
+
+
+            <div class="divider">
+                OR
+            </div>
+
+
+            <button
+                type="button"
+                class="guest-btn"
+                id="guestButton"
+            >
+                Continue as Guest
+            </button>
+
+
+            <a
+                href="way1.html"
+                class="back-home"
+            >
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /*
+         * Check whether user is already a guest.
+         * If yes, Login button will not appear.
+         */
+
+        function checkGuestStatus() {
+
+            const isGuest =
+                localStorage.getItem("wayfinderGuest") === "true";
+
+            const loginButton =
+                document.getElementById("loginButton");
+
+            if (isGuest && loginButton) {
+                loginButton.style.display = "none";
+            }
+        }
+
+
+        /*
+         * Continue as Guest
+         */
+
+        document
+            .getElementById("guestButton")
+            .addEventListener("click", function () {
+
+                localStorage.setItem(
+                    "wayfinderGuest",
+                    "true"
+                );
+
+                /*
+                 * Go to Home page
+                 */
+                window.location.href = "way1.html";
+
+            });
+
+
+        /*
+         * Login form
+         */
+
+        document
+            .getElementById("loginForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                /*
+                 * Demo login status
+                 */
+                localStorage.setItem(
+                    "wayfinderLoggedIn",
+                    "true"
+                );
+
+                localStorage.removeItem(
+                    "wayfinderGuest"
+                );
+
+                window.location.href = "way1.html";
+
+            });
+
+
+        /*
+         * Run on page load
+         */
+
+        checkGuestStatus();
+
+    </script>
+
+</body>
+</html>

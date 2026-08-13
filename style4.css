@@ -1,0 +1,453 @@
+/* =========================================
+   WAYFINDER LOGIN PAGE
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef2f3;
+    color: #063f52;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+.navbar {
+    height: 78px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    background: #073f52;
+
+    border-bottom: 1px solid #8fd7dc;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #64c6c4;
+    margin-right: 8px;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #d7eeee;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #64c6c4;
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.login-link {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.login-link.active {
+    color: #64c6c4;
+}
+
+.start-btn {
+    text-decoration: none;
+
+    background: #61c4c2;
+    color: #073f52;
+
+    padding: 13px 22px;
+
+    border-radius: 25px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    background: #9edfe0;
+}
+
+
+/* =========================================
+   LOGIN PAGE
+   ========================================= */
+
+.login-page {
+    min-height: calc(100vh - 140px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 70px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d9e8ed 0%,
+            #eef2f3 45%,
+            #d8eeee 100%
+        );
+}
+
+
+/* =========================================
+   LOGIN CARD
+   ========================================= */
+
+.login-card {
+    width: 480px;
+
+    background: #ffffff;
+
+    padding: 45px;
+
+    border-radius: 24px;
+
+    border-top: 6px solid #64c6c4;
+
+    box-shadow:
+        0 20px 50px rgba(7, 63, 82, 0.15);
+}
+
+
+/* =========================================
+   ICON
+   ========================================= */
+
+.login-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background: #d9eeee;
+
+    color: #0b7890;
+
+    font-size: 28px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.small-title {
+    color: #5b91a1;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+}
+
+.login-card h1 {
+    font-size: 42px;
+
+    color: #073f52;
+
+    margin-bottom: 10px;
+}
+
+.login-subtitle {
+    color: #39718a;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   FORM
+   ========================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    color: #073f52;
+
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+
+    height: 48px;
+
+    padding: 0 15px;
+
+    border: 1px solid #b8d3da;
+
+    border-radius: 10px;
+
+    background: #f8fbfb;
+
+    color: #073f52;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #64c6c4;
+
+    box-shadow:
+        0 0 0 3px rgba(100, 198, 196, 0.15);
+
+    background: #ffffff;
+}
+
+.form-group input::placeholder {
+    color: #8aa8b2;
+}
+
+
+/* =========================================
+   LOGIN BUTTON
+   ========================================= */
+
+.login-btn {
+    width: 100%;
+
+    height: 50px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #0b7890;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    margin-top: 5px;
+}
+
+.login-btn:hover {
+    background: #073f52;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(7, 63, 82, 0.2);
+}
+
+
+/* =========================================
+   OR
+   ========================================= */
+
+.or {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 25px 0;
+}
+
+.or::before,
+.or::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: #d4e3e6;
+}
+
+.or span {
+    color: #83a3ad;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   GUEST BUTTON
+   ========================================= */
+
+.guest-btn {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    color: #0b7890;
+
+    border: 1px solid #9bcdd0;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.guest-btn:hover {
+    background: #e7f4f4;
+
+    border-color: #64c6c4;
+}
+
+
+/* =========================================
+   BACK HOME
+   ========================================= */
+
+.back-home {
+    display: block;
+
+    text-align: center;
+
+    margin-top: 22px;
+
+    color: #557e8b;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+.back-home:hover {
+    color: #0b7890;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer {
+    height: 62px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #073f52;
+
+    color: #c9e1e4;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 0 25px;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .login-card {
+        width: 100%;
+
+        max-width: 480px;
+
+        padding: 35px 25px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .navbar {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .start-btn {
+        display: none;
+    }
+
+    .login-page {
+        padding: 40px 15px;
+    }
+
+    .login-card h1 {
+        font-size: 34px;
+    }
+
+}

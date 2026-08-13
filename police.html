@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WayFinder - Nearest Police Station</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f2fbfd;
+            color: #063f4d;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 78px;
+            width: 100%;
+
+            background: #064b59;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo {
+            text-decoration: none;
+            color: white;
+
+            font-size: 25px;
+            font-weight: 700;
+
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-star {
+            color: #ff6b6b;
+            font-size: 25px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+
+            color: white;
+            text-decoration: none;
+
+            font-size: 15px;
+            font-weight: 700;
+
+            position: relative;
+
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #58dbea;
+        }
+
+        .nav-links a.active {
+            color: #58dbea;
+        }
+
+        .nav-links a.active::after {
+            content: "";
+
+            position: absolute;
+
+            bottom: 0;
+            left: 0;
+
+            width: 100%;
+            height: 3px;
+
+            background: #58dbea;
+        }
+
+        .get-started {
+            background: #1597b6;
+
+            padding: 12px 22px;
+
+            border-radius: 9px;
+
+            height: auto !important;
+        }
+
+        .get-started:hover {
+            background: #117f99;
+            color: white !important;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .page {
+            min-height: calc(100vh - 78px);
+
+            padding: 32px 3%;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .page-header {
+            max-width: 1250px;
+            width: 100%;
+
+            margin: 0 auto 22px;
+        }
+
+        .page-label {
+            color: #1386a2;
+
+            font-size: 14px;
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 8px;
+        }
+
+        .page-label::before {
+            content: "✦";
+            margin-right: 7px;
+        }
+
+        .page-title {
+            font-size: 42px;
+
+            line-height: 1.1;
+
+            color: #063f4d;
+
+            margin-bottom: 10px;
+        }
+
+        .page-description {
+            color: #518894;
+
+            font-size: 15px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ================= MAIN AREA ================= */
+
+        .finder {
+            max-width: 1250px;
+            width: 100%;
+
+            margin: 0 auto;
+
+            flex: 1;
+
+            min-height: 560px;
+
+            display: grid;
+
+            grid-template-columns: 390px 1fr;
+
+            background: #064b59;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 50px rgba(6, 75, 89, .16);
+        }
+
+
+        /* ================= LEFT PANEL ================= */
+
+        .control-panel {
+            padding: 30px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #064b59,
+                    #075566
+                );
+
+            color: white;
+        }
+
+        .panel-heading {
+            font-size: 24px;
+
+            margin-bottom: 7px;
+        }
+
+        .panel-subtitle {
+            color: #a8dbe4;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* ================= LOCATION OPTION ================= */
+
+        .location-option {
+            border: 1px solid rgba(91, 216, 232, .38);
+
+            border-radius: 17px;
+
+            padding: 21px;
+
+            margin-bottom: 16px;
+
+            background: rgba(255,255,255,.035);
+        }
+
+        .option-title {
+            color: #61dbea;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 12px;
+        }
+
+        .location-input {
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border-radius: 10px;
+
+            border: 1px solid #4c9eac;
+
+            outline: none;
+
+            background: #0a5b6b;
+
+            color: white;
+
+            font-size: 14px;
+        }
+
+        .location-input::placeholder {
+            color: #a9d5dc;
+        }
+
+        .location-input:focus {
+            border-color: #5bdcea;
+
+            box-shadow:
+                0 0 0 3px rgba(91,220,234,.12);
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        .search-btn,
+        .current-btn {
+
+            width: 100%;
+
+            border: none;
+
+            border-radius: 11px;
+
+            padding: 14px 16px;
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: .25s;
+        }
+
+        .search-btn {
+
+            margin-top: 12px;
+
+            background: #62cbd6;
+
+            color: #063f4d;
+        }
+
+        .search-btn:hover {
+
+            background: #79dce5;
+
+            transform: translateY(-2px);
+        }
+
+        .current-btn {
+
+            background: #1597b6;
+
+            color: white;
+        }
+
+        .current-btn:hover {
+
+            background: #1ba9c9;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* ================= DIVIDER ================= */
+
+        .or-divider {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #8dcbd5;
+
+            font-size: 12px;
+
+            margin: 18px 0;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+
+            content: "";
+
+            height: 1px;
+
+            flex: 1;
+
+            background: rgba(145,220,230,.3);
+        }
+
+
+        /* ================= RESULT CARD ================= */
+
+        .result-card {
+
+            margin-top: 22px;
+
+            padding: 19px;
+
+            border-radius: 15px;
+
+            background: rgba(255,255,255,.07);
+
+            border: 1px solid rgba(255,255,255,.12);
+        }
+
+        .result-label {
+
+            color: #6eddea;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.4px;
+
+            margin-bottom: 7px;
+        }
+
+        .result-name {
+
+            color: white;
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+        }
+
+        .result-address {
+
+            color: #b6dce2;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            margin-bottom: 12px;
+        }
+
+        .result-distance {
+
+            color: #70dbea;
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        /* ================= MAP ================= */
+
+        .map-wrapper {
+
+            position: relative;
+
+            background: #dceff2;
+        }
+
+        #map {
+
+            width: 100%;
+            height: 100%;
+
+            min-height: 560px;
+        }
+
+
+        /* ================= MAP TOP BADGE ================= */
+
+        .map-badge {
+
+            position: absolute;
+
+            top: 18px;
+            left: 18px;
+
+            z-index: 500;
+
+            background: rgba(255,255,255,.96);
+
+            padding: 10px 15px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 6px 20px rgba(0,0,0,.12);
+
+            color: #064b59;
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        /* ================= LOADING ================= */
+
+        .loading {
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(6,75,89,.45);
+
+            backdrop-filter: blur(3px);
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            z-index: 3000;
+        }
+
+        .loading-box {
+
+            background: white;
+
+            padding: 25px 35px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0 20px 50px rgba(0,0,0,.2);
+        }
+
+        .spinner {
+
+            width: 35px;
+            height: 35px;
+
+            border: 4px solid #d8eef1;
+
+            border-top-color: #1597b6;
+
+            border-radius: 50%;
+
+            animation: spin .8s linear infinite;
+
+            margin: 0 auto 13px;
+        }
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width: 950px) {
+
+            .navbar {
+
+                height: auto;
+
+                padding: 15px 5%;
+
+                flex-wrap: wrap;
+
+                gap: 15px;
+            }
+
+            .nav-links {
+
+                width: 100%;
+
+                height: auto;
+
+                justify-content: center;
+
+                flex-wrap: wrap;
+
+                gap: 17px;
+            }
+
+            .nav-links a {
+
+                height: auto;
+
+                padding: 7px 0;
+            }
+
+            .nav-links a.active::after {
+
+                display: none;
+            }
+
+            .finder {
+
+                grid-template-columns: 1fr;
+            }
+
+            #map {
+
+                min-height: 450px;
+            }
+
+            .map-wrapper {
+
+                min-height: 450px;
+            }
+        }
+
+
+        @media(max-width: 600px) {
+
+            .page {
+
+                padding: 20px 15px;
+            }
+
+            .page-title {
+
+                font-size: 32px;
+            }
+
+            .finder {
+
+                border-radius: 15px;
+            }
+
+            .control-panel {
+
+                padding: 22px;
+            }
+
+            .logo {
+
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="way1.html" class="logo">
+
+        <span class="logo-star">✦</span>
+
+        WayFinder
+
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="way1.html">
+            Home
+        </a>
+
+        <a href="way2.html">
+            Find Route
+        </a>
+
+        <a href="police.html" class="active">
+            Nearest Police
+        </a>
+
+        <a href="hospital.html">
+            Nearest Hospital
+        </a>
+
+        <a href="way4.html">
+            About
+        </a>
+
+        <a href="way6.html" class="get-started">
+            Get Started
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= PAGE ================= -->
+
+<main class="page">
+
+
+    <header class="page-header">
+
+        <div class="page-label">
+            EMERGENCY SERVICE FINDER
+        </div>
+
+        <h1 class="page-title">
+            Find Nearest Police Station
+        </h1>
+
+        <p class="page-description">
+            Select your location or use your current GPS location to find
+            the nearest police station and shortest route.
+        </p>
+
+    </header>
+
+
+
+    <!-- ================= FINDER ================= -->
+
+    <section class="finder">
+
+
+        <!-- LEFT -->
+
+        <aside class="control-panel">
+
+            <h2 class="panel-heading">
+                Find Police Station
+            </h2>
+
+            <p class="panel-subtitle">
+                Choose one of the options below to locate the nearest
+                police station in Bangladesh.
+            </p>
+
+
+            <!-- SELECT LOCATION -->
+
+            <div class="location-option">
+
+                <div class="option-title">
+                    SELECT YOUR LOCATION
+                </div>
+
+                <input
+                    id="locationInput"
+                    class="location-input"
+                    type="text"
+                    placeholder="e.g. Dhanmondi, Dhaka"
+                >
+
+                <button
+                    class="search-btn"
+                    onclick="searchLocation()"
+                >
+                    Search This Location →
+                </button>
+
+            </div>
+
+
+            <!-- OR -->
+
+            <div class="or-divider">
+                OR
+            </div>
+
+
+            <!-- CURRENT LOCATION -->
+
+            <div class="location-option">
+
+                <div class="option-title">
+                    CURRENT LOCATION
+                </div>
+
+                <button
+                    class="current-btn"
+                    onclick="useCurrentLocation()"
+                >
+                    📍 Use My Current Location
+                </button>
+
+            </div>
+
+
+            <!-- RESULT -->
+
+            <div
+                class="result-card"
+                id="resultCard"
+                style="display:none;"
+            >
+
+                <div class="result-label">
+                    NEAREST POLICE STATION
+                </div>
+
+                <div
+                    class="result-name"
+                    id="resultName"
+                >
+                    -
+                </div>
+
+                <div
+                    class="result-address"
+                    id="resultAddress"
+                >
+                    -
+                </div>
+
+                <div
+                    class="result-distance"
+                    id="resultDistance"
+                >
+                    -
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- MAP -->
+
+        <div class="map-wrapper">
+
+            <div class="map-badge">
+                Bangladesh • Police Finder
+            </div>
+
+            <div id="map"></div>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- LOADING -->
+
+<div class="loading" id="loading">
+
+    <div class="loading-box">
+
+        <div class="spinner"></div>
+
+        <strong id="loadingText">
+            Finding nearest police station...
+        </strong>
+
+    </div>
+
+</div>
+
+
+
+<!-- Leaflet JS -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+
+<script>
+
+
+/* ================= MAP ================= */
+
+const map = L.map("map").setView(
+    [23.6850, 90.3563],
+    7
+);
+
+
+/* OpenStreetMap */
+
+L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom: 19,
+
+        attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }
+).addTo(map);
+
+
+
+let userMarker = null;
+let serviceMarker = null;
+let routeLine = null;
+
+
+
+/* ================= LOADING ================= */
+
+function showLoading(text) {
+
+    document.getElementById("loadingText").innerText = text;
+
+    document.getElementById("loading").style.display = "flex";
+}
+
+
+function hideLoading() {
+
+    document.getElementById("loading").style.display = "none";
+}
+
+
+
+/* ================= SEARCH LOCATION ================= */
+
+async function searchLocation() {
+
+    const input =
+        document.getElementById("locationInput").value.trim();
+
+
+    if (!input) {
+
+        alert("Please enter your location.");
+
+        return;
+    }
+
+
+    showLoading("Finding your location...");
+
+
+    try {
+
+        const url =
+            "https://nominatim.openstreetmap.org/search?" +
+            "format=json" +
+            "&countrycodes=bd" +
+            "&limit=1" +
+            "&q=" +
+            encodeURIComponent(input);
+
+
+        const response =
+            await fetch(url);
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.length) {
+
+            hideLoading();
+
+            alert("Location not found. Try another Bangladesh location.");
+
+            return;
+        }
+
+
+        const lat =
+            parseFloat(data[0].lat);
+
+        const lon =
+            parseFloat(data[0].lon);
+
+
+        findNearestPolice(lat, lon);
+
+    }
+
+    catch(error) {
+
+        hideLoading();
+
+        alert(
+            "Unable to search location. Please check your internet connection."
+        );
+
+        console.error(error);
+    }
+
+}
+
+
+
+/* ================= CURRENT LOCATION ================= */
+
+function useCurrentLocation() {
+
+    if (!navigator.geolocation) {
+
+        alert(
+            "Geolocation is not supported by your browser."
+        );
+
+        return;
+    }
+
+
+    showLoading("Detecting your current location...");
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const lat =
+                position.coords.latitude;
+
+            const lon =
+                position.coords.longitude;
+
+
+            findNearestPolice(lat, lon);
+
+        },
+
+        function(error) {
+
+            hideLoading();
+
+            alert(
+                "Location access was denied or unavailable."
+            );
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+
+    );
+
+}
+
+
+
+/* ================= NEAREST POLICE ================= */
+
+async function findNearestPolice(lat, lon) {
+
+    showLoading(
+        "Searching for nearest police station..."
+    );
+
+
+    try {
+
+        if (userMarker) {
+            map.removeLayer(userMarker);
+        }
+
+        if (serviceMarker) {
+            map.removeLayer(serviceMarker);
+        }
+
+        if (routeLine) {
+            map.removeLayer(routeLine);
+        }
+
+
+        /* USER MARKER */
+
+        userMarker =
+            L.marker([lat, lon])
+            .addTo(map)
+            .bindPopup(
+                "<b>Your Location</b>"
+            )
+            .openPopup();
+
+
+        map.setView(
+            [lat, lon],
+            13
+        );
+
+
+        /* OVERPASS QUERY */
+
+        const query = `
+            [out:json][timeout:25];
+
+            (
+                node["amenity"="police"]
+                    (around:15000,${lat},${lon});
+
+                way["amenity"="police"]
+                    (around:15000,${lat},${lon});
+
+                relation["amenity"="police"]
+                    (around:15000,${lat},${lon});
+            );
+
+            out center tags;
+        `;
+
+
+        const response =
+            await fetch(
+                "https://overpass-api.de/api/interpreter",
+                {
+                    method: "POST",
+
+                    body: query
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.elements.length) {
+
+            hideLoading();
+
+            alert(
+                "No nearby police station was found."
+            );
+
+            return;
+        }
+
+
+        /* FIND CLOSEST */
+
+        let nearest = null;
+        let shortestDistance = Infinity;
+
+
+        data.elements.forEach(place => {
+
+            let pLat;
+            let pLon;
+
+
+            if (place.type === "node") {
+
+                pLat = place.lat;
+                pLon = place.lon;
+
+            } else {
+
+                pLat = place.center.lat;
+                pLon = place.center.lon;
+
+            }
+
+
+            const distance =
+                getDistance(
+                    lat,
+                    lon,
+                    pLat,
+                    pLon
+                );
+
+
+            if (distance < shortestDistance) {
+
+                shortestDistance = distance;
+
+                nearest = {
+
+                    lat: pLat,
+                    lon: pLon,
+
+                    name:
+                        place.tags?.name ||
+                        "Police Station",
+
+                    address:
+                        place.tags?.["addr:street"] ||
+                        place.tags?.["addr:city"] ||
+                        "Nearby police station"
+
+                };
+
+            }
+
+        });
+
+
+        if (!nearest) {
+
+            hideLoading();
+
+            return;
+        }
+
+
+        /* SERVICE MARKER */
+
+        serviceMarker =
+            L.marker(
+                [nearest.lat, nearest.lon]
+            )
+            .addTo(map)
+            .bindPopup(
+                "<b>" +
+                nearest.name +
+                "</b><br>Nearest Police Station"
+            );
+
+
+        /* RESULT */
+
+        document.getElementById(
+            "resultCard"
+        ).style.display = "block";
+
+
+        document.getElementById(
+            "resultName"
+        ).innerText =
+            nearest.name;
+
+
+        document.getElementById(
+            "resultAddress"
+        ).innerText =
+            nearest.address;
+
+
+        document.getElementById(
+            "resultDistance"
+        ).innerText =
+            formatDistance(shortestDistance);
+
+
+        /* ROUTE */
+
+        await drawRoute(
+            lon,
+            lat,
+            nearest.lon,
+            nearest.lat
+        );
+
+
+        hideLoading();
+
+
+        map.fitBounds(
+
+            L.latLngBounds(
+                [lat, lon],
+                [nearest.lat, nearest.lon]
+            ),
+
+            {
+                padding: [50, 50]
+            }
+
+        );
+
+    }
+
+    catch(error) {
+
+        hideLoading();
+
+        console.error(error);
+
+        alert(
+            "Could not find the nearest police station."
+        );
+
+    }
+
+}
+
+
+
+/* ================= ROUTE ================= */
+
+async function drawRoute(
+    startLon,
+    startLat,
+    endLon,
+    endLat
+) {
+
+    const url =
+        "https://router.project-osrm.org/route/v1/driving/" +
+        startLon + "," +
+        startLat + ";" +
+        endLon + "," +
+        endLat +
+        "?overview=full&geometries=geojson";
+
+
+    const response =
+        await fetch(url);
+
+
+    const data =
+        await response.json();
+
+
+    if (
+        data.code !== "Ok" ||
+        !data.routes.length
+    ) {
+
+        return;
+    }
+
+
+    const route =
+        data.routes[0];
+
+
+    routeLine =
+        L.geoJSON(
+            route.geometry,
+            {
+                style: {
+                    color: "#1597b6",
+                    weight: 6,
+                    opacity: .9
+                }
+            }
+        ).addTo(map);
+
+}
+
+
+
+/* ================= DISTANCE ================= */
+
+function getDistance(
+    lat1,
+    lon1,
+    lat2,
+    lon2
+) {
+
+    const R = 6371;
+
+    const dLat =
+        (lat2 - lat1) *
+        Math.PI / 180;
+
+    const dLon =
+        (lon2 - lon1) *
+        Math.PI / 180;
+
+
+    const a =
+        Math.sin(dLat / 2) *
+        Math.sin(dLat / 2) +
+
+        Math.cos(lat1 * Math.PI / 180) *
+        Math.cos(lat2 * Math.PI / 180) *
+
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+
+
+    const c =
+        2 *
+        Math.atan2(
+            Math.sqrt(a),
+            Math.sqrt(1 - a)
+        );
+
+
+    return R * c;
+
+}
+
+
+
+function formatDistance(distance) {
+
+    if (distance < 1) {
+
+        return (
+            Math.round(distance * 1000) +
+            " meters away"
+        );
+
+    }
+
+
+    return (
+        distance.toFixed(2) +
+        " km away"
+    );
+
+}
+
+
+</script>
+
+</body>
+</html>

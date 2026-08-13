@@ -1,0 +1,1372 @@
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eefafa,
+            #f4f9fa
+        );
+
+    color: #ffffff;
+
+    min-height: 100vh;
+}
+
+
+
+/* =====================================================
+   ROUTE SECTION
+===================================================== */
+
+.route-section {
+
+    width: min(
+        1500px,
+        94%
+    );
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        560px
+        minmax(500px, 1fr);
+
+    gap: 32px;
+
+    padding:
+        35px 0;
+
+    min-height: 800px;
+
+}
+
+
+
+/* =====================================================
+   PLANNER CARD
+===================================================== */
+
+.planner-card {
+
+    background:
+        #075b6b;
+
+    border-radius:
+        0 30px 30px 30px;
+
+    padding:
+        35px 50px;
+
+    box-shadow:
+        0 20px 45px
+        rgba(
+            0,
+            55,
+            65,
+            0.15
+        );
+
+    position: relative;
+
+    z-index: 20;
+
+}
+
+
+.small-title {
+
+    color:
+        #6be0e7;
+
+    font-size:
+        19px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        3px;
+
+    margin-bottom:
+        10px;
+
+}
+
+
+.planner-card h1 {
+
+    font-size:
+        46px;
+
+    line-height:
+        1.1;
+
+    margin-bottom:
+        40px;
+
+    color:
+        #ffffff;
+
+}
+
+
+
+/* =====================================================
+   LOCATION BOX
+===================================================== */
+
+.location-box {
+
+    position:
+        relative;
+
+    background:
+        #064d5c;
+
+    border:
+        1px solid
+        rgba(
+            108,
+            220,
+            230,
+            0.55
+        );
+
+    border-radius:
+        22px;
+
+    min-height:
+        125px;
+
+    margin-bottom:
+        22px;
+
+    padding:
+        30px 78px;
+
+    transition:
+        0.25s ease;
+
+}
+
+
+.location-box:focus-within {
+
+    border-color:
+        #69dce5;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            105,
+            220,
+            229,
+            0.1
+        );
+
+}
+
+
+
+/* =====================================================
+   LABEL
+===================================================== */
+
+.location-label {
+
+    color:
+        #67dce5;
+
+    font-weight:
+        800;
+
+    font-size:
+        18px;
+
+    letter-spacing:
+        2px;
+
+    margin-bottom:
+        14px;
+
+}
+
+
+
+/* =====================================================
+   INPUT
+===================================================== */
+
+.input-wrapper {
+
+    position:
+        relative;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+}
+
+
+.input-wrapper input {
+
+    width:
+        100%;
+
+    border:
+        none;
+
+    outline:
+        none;
+
+    background:
+        transparent;
+
+    color:
+        #ffffff;
+
+    font-size:
+        22px;
+
+    padding:
+        3px 30px 3px 0;
+
+}
+
+
+.input-wrapper input::placeholder {
+
+    color:
+        #9bcbd2;
+
+}
+
+
+
+/* =====================================================
+   START ICON
+===================================================== */
+
+.start-icon {
+
+    position:
+        absolute;
+
+    left:
+        -45px;
+
+    width:
+        18px;
+
+    height:
+        18px;
+
+    border:
+        5px solid
+        #67dce5;
+
+    border-radius:
+        50%;
+
+}
+
+
+.start-icon::after {
+
+    content: "";
+
+    position:
+        absolute;
+
+    width:
+        6px;
+
+    height:
+        6px;
+
+    background:
+        #67dce5;
+
+    border-radius:
+        50%;
+
+    left:
+        1px;
+
+    top:
+        1px;
+
+}
+
+
+
+/* =====================================================
+   DESTINATION ICON
+===================================================== */
+
+.end-icon {
+
+    position:
+        absolute;
+
+    left:
+        -45px;
+
+    width:
+        18px;
+
+    height:
+        18px;
+
+    background:
+        #9caeea;
+
+    border-radius:
+        2px;
+
+}
+
+
+.end-icon::after {
+
+    content: "";
+
+    position:
+        absolute;
+
+    width:
+        8px;
+
+    height:
+        8px;
+
+    background:
+        #064d5c;
+
+    left:
+        5px;
+
+    top:
+        5px;
+
+}
+
+
+
+/* =====================================================
+   CLEAR BUTTON
+===================================================== */
+
+.clear-btn {
+
+    position:
+        absolute;
+
+    right:
+        0;
+
+    top:
+        50%;
+
+    transform:
+        translateY(-50%);
+
+    border:
+        none;
+
+    background:
+        transparent;
+
+    color:
+        #9bd0d5;
+
+    font-size:
+        27px;
+
+    cursor:
+        pointer;
+
+    display:
+        none;
+
+}
+
+
+.input-wrapper input:not(:placeholder-shown)
+~ .clear-btn {
+
+    display:
+        block;
+
+}
+
+
+
+/* =====================================================
+   SEARCH SUGGESTIONS
+===================================================== */
+
+.suggestions {
+
+    position:
+        absolute;
+
+    top:
+        calc(100% + 8px);
+
+    left:
+        0;
+
+    right:
+        0;
+
+    background:
+        #ffffff;
+
+    color:
+        #172b32;
+
+    border-radius:
+        16px;
+
+    overflow:
+        hidden;
+
+    box-shadow:
+        0 18px 45px
+        rgba(
+            0,
+            0,
+            0,
+            0.28
+        );
+
+    display:
+        none;
+
+    max-height:
+        330px;
+
+    overflow-y:
+        auto;
+
+    z-index:
+        9999;
+
+}
+
+
+.suggestions.active {
+
+    display:
+        block;
+
+}
+
+
+
+/* =====================================================
+   SUGGESTION ITEM
+===================================================== */
+
+.suggestion-item {
+
+    min-height:
+        72px;
+
+    padding:
+        13px 17px;
+
+    display:
+        flex;
+
+    gap:
+        14px;
+
+    align-items:
+        center;
+
+    cursor:
+        pointer;
+
+    border-bottom:
+        1px solid
+        #eeeeee;
+
+    transition:
+        background
+        0.2s ease;
+
+}
+
+
+.suggestion-item:hover {
+
+    background:
+        #eefafa;
+
+}
+
+
+.suggestion-icon {
+
+    width:
+        34px;
+
+    height:
+        34px;
+
+    flex-shrink:
+        0;
+
+    border-radius:
+        50%;
+
+    background:
+        #e5f6f7;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-size:
+        17px;
+
+}
+
+
+.suggestion-text {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    min-width:
+        0;
+
+}
+
+
+.suggestion-text strong {
+
+    font-size:
+        16px;
+
+    color:
+        #111c20;
+
+    margin-bottom:
+        4px;
+
+}
+
+
+.suggestion-text span {
+
+    color:
+        #66747a;
+
+    font-size:
+        13px;
+
+    white-space:
+        nowrap;
+
+    overflow:
+        hidden;
+
+    text-overflow:
+        ellipsis;
+
+}
+
+
+.searching,
+.no-result {
+
+    padding:
+        22px;
+
+    text-align:
+        center;
+
+    color:
+        #66747a;
+
+}
+
+
+
+/* =====================================================
+   CURRENT LOCATION BUTTON
+===================================================== */
+
+.current-location-btn {
+
+    width:
+        100%;
+
+    height:
+        56px;
+
+    border-radius:
+        15px;
+
+    border:
+        1px solid
+        rgba(
+            104,
+            220,
+            228,
+            0.5
+        );
+
+    background:
+        #146b7a;
+
+    color:
+        #dffbfc;
+
+    font-size:
+        16px;
+
+    font-weight:
+        700;
+
+    cursor:
+        pointer;
+
+    margin-bottom:
+        18px;
+
+    transition:
+        0.25s ease;
+
+}
+
+
+.current-location-btn:hover {
+
+    background:
+        #19798a;
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+.current-location-btn span {
+
+    margin-right:
+        8px;
+
+}
+
+
+
+/* =====================================================
+   ROUTE BUTTON
+===================================================== */
+
+.route-btn {
+
+    width:
+        100%;
+
+    height:
+        70px;
+
+    border:
+        none;
+
+    border-radius:
+        16px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #4a9fc1,
+            #6bd0d2
+        );
+
+    color:
+        #063b4c;
+
+    font-size:
+        22px;
+
+    font-weight:
+        800;
+
+    cursor:
+        pointer;
+
+    transition:
+        0.25s ease;
+
+}
+
+
+.route-btn:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 12px 25px
+        rgba(
+            49,
+            168,
+            190,
+            0.3
+        );
+
+}
+
+
+.route-btn span {
+
+    margin-left:
+        6px;
+
+}
+
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status {
+
+    min-height:
+        25px;
+
+    margin-top:
+        15px;
+
+    font-size:
+        14px;
+
+}
+
+
+.status.success {
+
+    color:
+        #8df0d0;
+
+}
+
+
+.status.error {
+
+    color:
+        #ffaaa0;
+
+}
+
+
+.status.loading {
+
+    color:
+        #aee9ee;
+
+}
+
+
+
+/* =====================================================
+   ROUTE INFO
+===================================================== */
+
+.route-info {
+
+    display:
+        none;
+
+    margin-top:
+        20px;
+
+    padding:
+        18px;
+
+    background:
+        rgba(
+            0,
+            48,
+            58,
+            0.55
+        );
+
+    border:
+        1px solid
+        rgba(
+            100,
+            220,
+            230,
+            0.4
+        );
+
+    border-radius:
+        16px;
+
+}
+
+
+.route-info.show {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-around;
+
+}
+
+
+.info-item {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        5px;
+
+}
+
+
+.info-label {
+
+    font-size:
+        11px;
+
+    letter-spacing:
+        1.5px;
+
+    color:
+        #79dce4;
+
+}
+
+
+.info-item strong {
+
+    font-size:
+        20px;
+
+    color:
+        #ffffff;
+
+}
+
+
+.info-divider {
+
+    width:
+        1px;
+
+    height:
+        40px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.25
+        );
+
+}
+
+
+
+/* =====================================================
+   MAP CONTAINER
+===================================================== */
+
+.map-container {
+
+    position:
+        relative;
+
+    min-height:
+        700px;
+
+    border:
+        3px solid
+        #62d4d7;
+
+    border-radius:
+        30px;
+
+    overflow:
+        hidden;
+
+    box-shadow:
+        0 20px 45px
+        rgba(
+            0,
+            60,
+            70,
+            0.15
+        );
+
+}
+
+
+#map {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    min-height:
+        700px;
+
+}
+
+
+
+/* =====================================================
+   LIVE MAP
+===================================================== */
+
+.live-map {
+
+    position:
+        absolute;
+
+    top:
+        14px;
+
+    right:
+        20px;
+
+    z-index:
+        1000;
+
+    background:
+        #ffffff;
+
+    color:
+        #1b656e;
+
+    border-radius:
+        20px;
+
+    padding:
+        9px 14px;
+
+    font-size:
+        13px;
+
+    font-weight:
+        700;
+
+    box-shadow:
+        0 5px 18px
+        rgba(
+            0,
+            0,
+            0,
+            0.15
+        );
+
+}
+
+
+.live-map span {
+
+    display:
+        inline-block;
+
+    width:
+        9px;
+
+    height:
+        9px;
+
+    background:
+        #16b979;
+
+    border-radius:
+        50%;
+
+    margin-right:
+        5px;
+
+}
+
+
+
+/* =====================================================
+   DIRECTIONS BUTTON
+===================================================== */
+
+.directions-btn {
+
+    position:
+        absolute;
+
+    right:
+        20px;
+
+    bottom:
+        20px;
+
+    z-index:
+        1000;
+
+    border:
+        none;
+
+    background:
+        #ffffff;
+
+    color:
+        #07586a;
+
+    padding:
+        15px 20px;
+
+    border-radius:
+        14px;
+
+    font-weight:
+        800;
+
+    font-size:
+        14px;
+
+    cursor:
+        pointer;
+
+    box-shadow:
+        0 7px 20px
+        rgba(
+            0,
+            0,
+            0,
+            0.2
+        );
+
+}
+
+
+
+/* =====================================================
+   CUSTOM MAP MARKERS
+===================================================== */
+
+.custom-marker-wrapper {
+
+    background:
+        transparent !important;
+
+    border:
+        none !important;
+
+}
+
+
+.custom-marker {
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    border-radius:
+        50% 50% 50% 0;
+
+    transform:
+        rotate(-45deg);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        4px solid
+        #ffffff;
+
+    box-shadow:
+        0 5px 12px
+        rgba(
+            0,
+            0,
+            0,
+            0.3
+        );
+
+}
+
+
+.marker-center {
+
+    width:
+        14px;
+
+    height:
+        14px;
+
+    background:
+        #ffffff;
+
+    border-radius:
+        50%;
+
+}
+
+
+.start-marker {
+
+    background:
+        #1788df;
+
+}
+
+
+.destination-marker {
+
+    background:
+        #ee5038;
+
+}
+
+
+
+/* =====================================================
+   POPUP
+===================================================== */
+
+.popup-content {
+
+    min-width:
+        180px;
+
+    color:
+        #17323a;
+
+    font-size:
+        14px;
+
+    line-height:
+        1.5;
+
+}
+
+
+.popup-content b {
+
+    color:
+        #075b6b;
+
+    font-size:
+        15px;
+
+}
+
+
+.popup-content small {
+
+    display:
+        block;
+
+    margin-top:
+        5px;
+
+    color:
+        #68787d;
+
+}
+
+
+
+/* =====================================================
+   LEAFLET OVERRIDES
+===================================================== */
+
+.leaflet-control-zoom {
+
+    border:
+        none !important;
+
+    box-shadow:
+        0 5px 15px
+        rgba(
+            0,
+            0,
+            0,
+            0.2
+        ) !important;
+
+}
+
+
+.leaflet-control-zoom a {
+
+    color:
+        #075b6b !important;
+
+}
+
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (
+    max-width: 1100px
+) {
+
+    .route-section {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .planner-card {
+
+        border-radius:
+            25px;
+
+    }
+
+
+    .map-container {
+
+        min-height:
+            600px;
+
+    }
+
+
+    #map {
+
+        min-height:
+            600px;
+
+    }
+
+}
+
+
+
+@media (
+    max-width: 600px
+) {
+
+    .route-section {
+
+        width:
+            94%;
+
+        padding:
+            15px 0;
+
+    }
+
+
+    .planner-card {
+
+        padding:
+            28px 22px;
+
+    }
+
+
+    .planner-card h1 {
+
+        font-size:
+            34px;
+
+    }
+
+
+    .location-box {
+
+        padding:
+            25px 55px;
+
+    }
+
+
+    .input-wrapper input {
+
+        font-size:
+            17px;
+
+    }
+
+
+    .route-btn {
+
+        font-size:
+            18px;
+
+    }
+
+
+    .map-container {
+
+        min-height:
+            500px;
+
+    }
+
+
+    #map {
+
+        min-height:
+            500px;
+
+    }
+
+}

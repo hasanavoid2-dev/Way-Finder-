@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Route | WayFinder</title>
+
+    <!-- Leaflet -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3fafc;
+            color: #073f50;
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+            width: 100%;
+            height: 100px;
+
+            background: #064b5a;
+
+            border-top: 8px solid #17343e;
+            border-bottom: 3px solid #54d5e3;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 42px;
+        }
+
+
+        .nav-links a {
+            position: relative;
+
+            color: #ffffff;
+            text-decoration: none;
+
+            font-size: 18px;
+            font-weight: 700;
+
+            padding: 37px 0 31px;
+
+            transition: 0.25s ease;
+        }
+
+
+        .nav-links a:hover {
+            color: #50d8e7;
+        }
+
+
+        /* ACTIVE PAGE */
+
+        .nav-links a.active {
+            color: #50d8e7;
+        }
+
+
+        .nav-links a.active::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            right: 0;
+
+            bottom: 0;
+
+            height: 4px;
+
+            background: #50d8e7;
+        }
+
+
+        /* =====================================================
+           MAIN ROUTE AREA
+        ===================================================== */
+
+        .route-page {
+            min-height: calc(100vh - 100px);
+
+            padding: 40px 3% 45px;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(71, 201, 216, 0.10),
+                    transparent 30%
+                ),
+                #f3fafc;
+        }
+
+
+        .route-container {
+            width: 100%;
+            max-width: 1560px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 40% 60%;
+
+            gap: 35px;
+
+            min-height: 780px;
+        }
+
+
+        /* =====================================================
+           LEFT PANEL
+        ===================================================== */
+
+        .route-panel {
+            background: #075c6b;
+
+            border-radius: 0 34px 34px 0;
+
+            padding: 55px 55px 45px;
+
+            color: white;
+
+            box-shadow:
+                0 25px 60px rgba(4, 70, 83, 0.18);
+
+            min-height: 780px;
+        }
+
+
+        .route-label {
+            color: #57d9e7;
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 14px;
+        }
+
+
+        .route-panel h1 {
+            font-size: clamp(40px, 4vw, 56px);
+
+            line-height: 1.05;
+
+            color: #ffffff;
+
+            margin-bottom: 48px;
+        }
+
+
+        /* =====================================================
+           INPUT BOXES
+        ===================================================== */
+
+        .location-box {
+            border: 1px solid rgba(101, 221, 233, 0.45);
+
+            background: rgba(2, 69, 81, 0.42);
+
+            border-radius: 25px;
+
+            padding: 38px 38px;
+
+            margin-bottom: 25px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .location-box:focus-within {
+            border-color: #5ed9e7;
+
+            box-shadow:
+                0 0 0 3px rgba(94, 217, 231, 0.10);
+        }
+
+
+        .location-title {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #5bd9e7;
+
+            font-size: 17px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .location-title .number {
+            width: 25px;
+            height: 25px;
+
+            border-radius: 50%;
+
+            background: #58d8e5;
+
+            color: #075263;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 13px;
+        }
+
+
+        .input-row {
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+        }
+
+
+        .input-icon {
+            width: 28px;
+            height: 28px;
+
+            flex-shrink: 0;
+
+            border: 4px solid #62d9e6;
+
+            border-radius: 50%;
+
+            position: relative;
+        }
+
+
+        .input-icon::after {
+            content: "";
+
+            position: absolute;
+
+            width: 8px;
+            height: 8px;
+
+            background: #62d9e6;
+
+            border-radius: 50%;
+
+            left: 6px;
+            top: 6px;
+        }
+
+
+        .destination-icon {
+            width: 21px;
+            height: 21px;
+
+            flex-shrink: 0;
+
+            border: 4px solid #b6b1ff;
+
+            border-radius: 3px;
+        }
+
+
+        .route-input {
+            width: 100%;
+
+            border: none;
+
+            outline: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 20px;
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        .route-input::placeholder {
+            color: #a7dce4;
+
+            opacity: 1;
+        }
+
+
+        /* =====================================================
+           CURRENT LOCATION BUTTON
+        ===================================================== */
+
+        .current-location-btn {
+            width: 100%;
+
+            height: 65px;
+
+            border-radius: 15px;
+
+            border: 1px solid rgba(91, 218, 231, 0.55);
+
+            background: rgba(40, 151, 167, 0.48);
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+
+            margin-bottom: 20px;
+        }
+
+
+        .current-location-btn:hover {
+            background: rgba(50, 174, 191, 0.65);
+
+            transform: translateY(-2px);
+        }
+
+
+        .current-location-btn.loading {
+            opacity: 0.7;
+
+            cursor: wait;
+        }
+
+
+        /* =====================================================
+           FIND ROUTE BUTTON
+        ===================================================== */
+
+        .find-route-btn {
+            width: 100%;
+
+            height: 80px;
+
+            border: none;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #54acd3,
+                    #5ed3d2
+                );
+
+            color: #063f50;
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+
+            box-shadow:
+                0 10px 25px rgba(28, 150, 173, 0.20);
+        }
+
+
+        .find-route-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 30px rgba(28, 150, 173, 0.28);
+        }
+
+
+        .find-route-btn:active {
+            transform: translateY(0);
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .route-status {
+            margin-top: 20px;
+
+            min-height: 25px;
+
+            color: #bdebf0;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+            text-align: center;
+        }
+
+
+        /* =====================================================
+           MAP SIDE
+        ===================================================== */
+
+        .map-wrapper {
+            position: relative;
+
+            min-height: 780px;
+
+            border-radius: 34px;
+
+            overflow: hidden;
+
+            border: 3px solid #56d4df;
+
+            background: #d8edf1;
+
+            box-shadow:
+                0 20px 55px rgba(7, 76, 91, 0.13);
+        }
+
+
+        #map {
+            width: 100%;
+            height: 100%;
+
+            min-height: 780px;
+        }
+
+
+        /* =====================================================
+           LIVE MAP BADGE
+        ===================================================== */
+
+        .live-map {
+            position: absolute;
+
+            right: 25px;
+            top: 20px;
+
+            z-index: 1000;
+
+            background: white;
+
+            color: #14586a;
+
+            padding: 12px 20px;
+
+            border-radius: 30px;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.14);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+        }
+
+
+        .live-dot {
+            width: 11px;
+            height: 11px;
+
+            border-radius: 50%;
+
+            background: #13b97b;
+
+            box-shadow:
+                0 0 0 5px rgba(19, 185, 123, 0.12);
+        }
+
+
+        /* =====================================================
+           MAP DIRECTIONS BADGE
+        ===================================================== */
+
+        .directions-badge {
+            position: absolute;
+
+            right: 25px;
+            bottom: 25px;
+
+            z-index: 1000;
+
+            background: white;
+
+            color: #0d5365;
+
+            padding: 15px 23px;
+
+            border-radius: 18px;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.14);
+        }
+
+
+        /* =====================================================
+           LEAFLET CUSTOMIZATION
+        ===================================================== */
+
+        .leaflet-control-zoom {
+            border: none !important;
+
+            box-shadow:
+                0 5px 15px rgba(0, 0, 0, 0.12) !important;
+        }
+
+
+        .leaflet-control-zoom a {
+            color: #075466 !important;
+
+            font-weight: 700 !important;
+        }
+
+
+        /* =====================================================
+           ROUTE INFO
+        ===================================================== */
+
+        .route-info {
+            display: none;
+
+            margin-top: 18px;
+
+            padding: 18px;
+
+            border-radius: 14px;
+
+            background: rgba(0, 0, 0, 0.12);
+
+            border: 1px solid rgba(130, 230, 239, 0.25);
+
+            text-align: center;
+        }
+
+
+        .route-info.show {
+            display: block;
+        }
+
+
+        .route-info strong {
+            display: block;
+
+            color: #5edbe7;
+
+            font-size: 21px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .route-info span {
+            color: #d0edf1;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 1050px) {
+
+            .route-container {
+                grid-template-columns: 1fr;
+            }
+
+
+            .route-panel {
+                border-radius: 30px;
+
+                min-height: auto;
+            }
+
+
+            .map-wrapper {
+                min-height: 600px;
+            }
+
+
+            #map {
+                min-height: 600px;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                height: auto;
+
+                min-height: 90px;
+
+                padding: 8px 15px;
+            }
+
+
+            .nav-links {
+                gap: 12px 18px;
+
+                flex-wrap: wrap;
+            }
+
+
+            .nav-links a {
+                font-size: 14px;
+
+                padding: 20px 0 17px;
+            }
+
+
+            .route-page {
+                padding: 20px 15px 30px;
+            }
+
+
+            .route-panel {
+                padding: 35px 22px;
+            }
+
+
+            .route-panel h1 {
+                font-size: 39px;
+
+                margin-bottom: 32px;
+            }
+
+
+            .location-box {
+                padding: 28px 22px;
+            }
+
+
+            .route-input {
+                font-size: 17px;
+            }
+
+
+            .map-wrapper {
+                min-height: 500px;
+
+                border-radius: 24px;
+            }
+
+
+            #map {
+                min-height: 500px;
+            }
+
+
+            .live-map {
+                right: 15px;
+                top: 15px;
+
+                padding: 9px 14px;
+
+                font-size: 13px;
+            }
+
+
+            .directions-badge {
+                right: 15px;
+                bottom: 15px;
+
+                font-size: 13px;
+
+                padding: 12px 15px;
+            }
+        }
+
+
+        @media (max-width: 430px) {
+
+            .nav-links {
+                gap: 10px 14px;
+            }
+
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+
+            .route-panel h1 {
+                font-size: 34px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+
+         Login নেই
+         Get Started নেই
+         Active = Find Route
+    ====================================================== -->
+
+    <nav class="navbar">
+
+        <div class="nav-links">
+
+            <a href="way1.html">
+                Home
+            </a>
+
+            <a href="way2.html" class="active">
+                Find Route
+            </a>
+
+            <a href="police.html">
+                Nearest Police
+            </a>
+
+            <a href="hospital.html">
+                Nearest Hospital
+            </a>
+
+            <a href="way4.html">
+                About
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         ROUTE PAGE
+    ====================================================== -->
+
+    <main class="route-page">
+
+        <div class="route-container">
+
+
+            <!-- =================================================
+                 LEFT ROUTE PANEL
+            ================================================== -->
+
+            <section class="route-panel">
+
+
+                <div class="route-label">
+                    ROUTE PLANNER
+                </div>
+
+
+                <h1>
+                    Plan Your Journey
+                </h1>
+
+
+                <!-- STARTING POINT -->
+
+                <div class="location-box">
+
+                    <div class="location-title">
+
+                        <div class="number">
+                            1
+                        </div>
+
+                        STARTING POINT
+
+                    </div>
+
+
+                    <div class="input-row">
+
+                        <div class="input-icon"></div>
+
+
+                        <input
+                            type="text"
+                            id="startLocation"
+                            class="route-input"
+                            placeholder="Enter starting location"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DESTINATION -->
+
+                <div class="location-box">
+
+                    <div class="location-title">
+
+                        <div class="number">
+                            2
+                        </div>
+
+                        DESTINATION
+
+                    </div>
+
+
+                    <div class="input-row">
+
+                        <div class="destination-icon"></div>
+
+
+                        <input
+                            type="text"
+                            id="destination"
+                            class="route-input"
+                            placeholder="Enter destination"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CURRENT LOCATION -->
+
+                <button
+                    class="current-location-btn"
+                    id="currentLocationBtn"
+                    onclick="useCurrentLocation()"
+                >
+
+                    📍 &nbsp;
+                    Use My Current Location
+
+                </button>
+
+
+
+                <!-- FIND ROUTE -->
+
+                <button
+                    class="find-route-btn"
+                    onclick="findRoute()"
+                >
+
+                    Find Shortest Route
+                    &nbsp; →
+
+                </button>
+
+
+
+                <!-- STATUS -->
+
+                <div
+                    class="route-status"
+                    id="routeStatus"
+                >
+                    Enter two locations to find a route.
+                </div>
+
+
+
+                <!-- ROUTE INFORMATION -->
+
+                <div
+                    class="route-info"
+                    id="routeInfo"
+                >
+
+                    <strong id="distanceText">
+                        --
+                    </strong>
+
+                    <span id="timeText">
+                        --
+                    </span>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 MAP
+            ================================================== -->
+
+            <section class="map-wrapper">
+
+
+                <div class="live-map">
+
+                    <span class="live-dot"></span>
+
+                    Live Map
+
+                </div>
+
+
+                <div id="map"></div>
+
+
+                <div class="directions-badge">
+
+                    ☰ &nbsp;
+                    Directions
+
+                </div>
+
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Leaflet JS -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+
+    <script>
+
+        /* =====================================================
+           MAP INITIALIZATION
+        ====================================================== */
+
+        const map = L.map("map", {
+            zoomControl: true
+        }).setView(
+            [23.8103, 90.4125],
+            9
+        );
+
+
+        /* =====================================================
+           BANGLADESH MAP TILE
+        ====================================================== */
+
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                maxZoom: 19,
+
+                attribution:
+                    '&copy; OpenStreetMap contributors'
+            }
+        ).addTo(map);
+
+
+        /* =====================================================
+           VARIABLES
+        ====================================================== */
+
+        let startMarker = null;
+
+        let destinationMarker = null;
+
+        let currentLocationMarker = null;
+
+        let routeLine = null;
+
+
+
+        /* =====================================================
+           CUSTOM MARKER
+        ====================================================== */
+
+        const startIcon = L.divIcon({
+
+            className: "",
+
+            html: `
+                <div style="
+                    width: 22px;
+                    height: 22px;
+                    border-radius: 50%;
+                    background: #18a9bf;
+                    border: 4px solid white;
+                    box-shadow: 0 3px 12px rgba(0,0,0,.35);
+                "></div>
+            `,
+
+            iconSize: [22, 22],
+
+            iconAnchor: [11, 11]
+        });
+
+
+
+        const destinationIcon = L.divIcon({
+
+            className: "",
+
+            html: `
+                <div style="
+                    width: 22px;
+                    height: 22px;
+                    border-radius: 5px;
+                    background: #716be8;
+                    border: 4px solid white;
+                    box-shadow: 0 3px 12px rgba(0,0,0,.35);
+                "></div>
+            `,
+
+            iconSize: [22, 22],
+
+            iconAnchor: [11, 11]
+        });
+
+
+
+        /* =====================================================
+           GEOCODING
+        ====================================================== */
+
+        async function geocode(place) {
+
+            const url =
+                "https://nominatim.openstreetmap.org/search" +
+                "?format=json" +
+                "&limit=1" +
+                "&countrycodes=bd" +
+                "&q=" +
+                encodeURIComponent(place);
+
+
+            const response = await fetch(url, {
+
+                headers: {
+                    "Accept": "application/json"
+                }
+
+            });
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Location search failed."
+                );
+
+            }
+
+
+            const data = await response.json();
+
+
+            if (!data.length) {
+
+                throw new Error(
+                    "Location not found: " + place
+                );
+
+            }
+
+
+            return {
+                lat: parseFloat(data[0].lat),
+                lng: parseFloat(data[0].lon),
+                name: data[0].display_name
+            };
+
+        }
+
+
+
+        /* =====================================================
+           CURRENT LOCATION
+        ====================================================== */
+
+        function useCurrentLocation() {
+
+            const button =
+                document.getElementById(
+                    "currentLocationBtn"
+                );
+
+
+            const status =
+                document.getElementById(
+                    "routeStatus"
+                );
+
+
+            if (!navigator.geolocation) {
+
+                status.innerText =
+                    "Geolocation is not supported by this browser.";
+
+                return;
+            }
+
+
+            button.classList.add("loading");
+
+            button.innerText =
+                "📍 Getting your location...";
+
+
+            status.innerText =
+                "Please allow location access.";
+
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    const lat =
+                        position.coords.latitude;
+
+                    const lng =
+                        position.coords.longitude;
+
+
+                    document.getElementById(
+                        "startLocation"
+                    ).value =
+                        "My Current Location";
+
+
+                    if (currentLocationMarker) {
+
+                        map.removeLayer(
+                            currentLocationMarker
+                        );
+
+                    }
+
+
+                    currentLocationMarker =
+                        L.marker(
+                            [lat, lng],
+                            {
+                                icon: startIcon
+                            }
+                        )
+                        .addTo(map)
+                        .bindPopup(
+                            "<b>Your Current Location</b>"
+                        )
+                        .openPopup();
+
+
+                    map.setView(
+                        [lat, lng],
+                        14
+                    );
+
+
+                    /* Store coordinates */
+
+                    document.getElementById(
+                        "startLocation"
+                    ).dataset.lat = lat;
+
+                    document.getElementById(
+                        "startLocation"
+                    ).dataset.lng = lng;
+
+
+                    status.innerText =
+                        "Your current location has been selected.";
+
+
+                    button.classList.remove(
+                        "loading"
+                    );
+
+                    button.innerText =
+                        "📍  Use My Current Location";
+
+                },
+
+
+                function(error) {
+
+                    button.classList.remove(
+                        "loading"
+                    );
+
+                    button.innerText =
+                        "📍  Use My Current Location";
+
+
+                    status.innerText =
+                        "Unable to access your location. Please allow location permission.";
+
+                },
+
+                {
+                    enableHighAccuracy: true,
+
+                    timeout: 15000,
+
+                    maximumAge: 0
+                }
+
+            );
+
+        }
+
+
+
+        /* =====================================================
+           FIND SHORTEST ROUTE
+        ====================================================== */
+
+        async function findRoute() {
+
+            const startInput =
+                document.getElementById(
+                    "startLocation"
+                );
+
+
+            const destinationInput =
+                document.getElementById(
+                    "destination"
+                );
+
+
+            const status =
+                document.getElementById(
+                    "routeStatus"
+                );
+
+
+            const routeInfo =
+                document.getElementById(
+                    "routeInfo"
+                );
+
+
+            const distanceText =
+                document.getElementById(
+                    "distanceText"
+                );
+
+
+            const timeText =
+                document.getElementById(
+                    "timeText"
+                );
+
+
+            const start =
+                startInput.value.trim();
+
+
+            const destination =
+                destinationInput.value.trim();
+
+
+            if (!start) {
+
+                status.innerText =
+                    "Please enter your starting location.";
+
+                startInput.focus();
+
+                return;
+            }
+
+
+            if (!destination) {
+
+                status.innerText =
+                    "Please enter your destination.";
+
+                destinationInput.focus();
+
+                return;
+            }
+
+
+            status.innerText =
+                "Finding the best route...";
+
+
+            routeInfo.classList.remove(
+                "show"
+            );
+
+
+            try {
+
+
+                /* ==========================================
+                   START LOCATION
+                =========================================== */
+
+                let startData;
+
+
+                if (
+                    start === "My Current Location" &&
+                    startInput.dataset.lat
+                ) {
+
+                    startData = {
+
+                        lat:
+                            parseFloat(
+                                startInput.dataset.lat
+                            ),
+
+                        lng:
+                            parseFloat(
+                                startInput.dataset.lng
+                            )
+
+                    };
+
+                } else {
+
+                    startData =
+                        await geocode(start);
+
+                }
+
+
+
+                /* ==========================================
+                   DESTINATION
+                =========================================== */
+
+                const destinationData =
+                    await geocode(destination);
+
+
+
+                /* ==========================================
+                   MARKERS
+                =========================================== */
+
+                if (startMarker) {
+
+                    map.removeLayer(
+                        startMarker
+                    );
+
+                }
+
+
+                if (destinationMarker) {
+
+                    map.removeLayer(
+                        destinationMarker
+                    );
+
+                }
+
+
+                if (routeLine) {
+
+                    map.removeLayer(
+                        routeLine
+                    );
+
+                }
+
+
+                startMarker =
+                    L.marker(
+                        [
+                            startData.lat,
+                            startData.lng
+                        ],
+                        {
+                            icon: startIcon
+                        }
+                    )
+                    .addTo(map)
+                    .bindPopup(
+                        "<b>Starting Point</b>"
+                    );
+
+
+                destinationMarker =
+                    L.marker(
+                        [
+                            destinationData.lat,
+                            destinationData.lng
+                        ],
+                        {
+                            icon: destinationIcon
+                        }
+                    )
+                    .addTo(map)
+                    .bindPopup(
+                        "<b>Destination</b>"
+                    );
+
+
+
+                /* ==========================================
+                   OSRM ROUTING
+                =========================================== */
+
+                const routeURL =
+                    "https://router.project-osrm.org/route/v1/driving/" +
+
+                    startData.lng +
+                    "," +
+                    startData.lat +
+
+                    ";" +
+
+                    destinationData.lng +
+                    "," +
+                    destinationData.lat +
+
+                    "?overview=full&geometries=geojson";
+
+
+                const routeResponse =
+                    await fetch(routeURL);
+
+
+                if (!routeResponse.ok) {
+
+                    throw new Error(
+                        "Route service unavailable."
+                    );
+
+                }
+
+
+                const routeData =
+                    await routeResponse.json();
+
+
+                if (
+                    !routeData.routes ||
+                    !routeData.routes.length
+                ) {
+
+                    throw new Error(
+                        "No route found."
+                    );
+
+                }
+
+
+                const route =
+                    routeData.routes[0];
+
+
+
+                /* ==========================================
+                   DRAW ROUTE
+                =========================================== */
+
+                routeLine =
+                    L.geoJSON(
+                        route.geometry,
+                        {
+                            style: {
+
+                                color: "#19aabd",
+
+                                weight: 7,
+
+                                opacity: 0.90,
+
+                                lineCap: "round",
+
+                                lineJoin: "round"
+
+                            }
+                        }
+                    )
+                    .addTo(map);
+
+
+
+                /* ==========================================
+                   FIT MAP
+                =========================================== */
+
+                map.fitBounds(
+                    routeLine.getBounds(),
+                    {
+                        padding: [50, 50]
+                    }
+                );
+
+
+
+                /* ==========================================
+                   DISTANCE
+                =========================================== */
+
+                const distanceKm =
+                    route.distance / 1000;
+
+
+                const durationMinutes =
+                    route.duration / 60;
+
+
+                let durationText;
+
+
+                if (
+                    durationMinutes >= 60
+                ) {
+
+                    const hours =
+                        Math.floor(
+                            durationMinutes / 60
+                        );
+
+                    const minutes =
+                        Math.round(
+                            durationMinutes % 60
+                        );
+
+
+                    durationText =
+                        hours +
+                        " hr " +
+                        minutes +
+                        " min";
+
+                } else {
+
+                    durationText =
+                        Math.round(
+                            durationMinutes
+                        ) +
+                        " min";
+
+                }
+
+
+                distanceText.innerText =
+                    distanceKm.toFixed(1) +
+                    " km";
+
+
+                timeText.innerText =
+                    "Estimated driving time: " +
+                    durationText;
+
+
+                routeInfo.classList.add(
+                    "show"
+                );
+
+
+                status.innerText =
+                    "Route found successfully.";
+
+
+            } catch (error) {
+
+                console.error(error);
+
+
+                status.innerText =
+                    error.message ||
+                    "Unable to find the route.";
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           ENTER KEY SUPPORT
+        ====================================================== */
+
+        document
+            .getElementById("startLocation")
+            .addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (event.key === "Enter") {
+
+                        findRoute();
+
+                    }
+
+                }
+            );
+
+
+        document
+            .getElementById("destination")
+            .addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (event.key === "Enter") {
+
+                        findRoute();
+
+                    }
+
+                }
+            );
+
+
+        /* =====================================================
+           FIX MAP SIZE AFTER PAGE LOAD
+        ====================================================== */
+
+        setTimeout(
+            function() {
+
+                map.invalidateSize();
+
+            },
+            300
+        );
+
+    </script>
+
+</body>
+</html>
